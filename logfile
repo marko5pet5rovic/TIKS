@@ -1,0 +1,18 @@
+2026-02-13 18:13:58.831 UTC [4024] LOG:  starting PostgreSQL 16.11 on x86_64-pc-linux-gnu, compiled by clang version 20.1.8, 64-bit
+2026-02-13 18:13:58.832 UTC [4024] LOG:  listening on IPv6 address "::1", port 5432
+2026-02-13 18:13:58.832 UTC [4024] LOG:  listening on IPv4 address "127.0.0.1", port 5432
+2026-02-13 18:13:58.834 UTC [4024] LOG:  listening on Unix socket "/tmp/.s.PGSQL.5432"
+2026-02-13 18:13:58.838 UTC [4027] LOG:  database system was shut down at 2026-02-13 18:13:58 UTC
+2026-02-13 18:13:58.844 UTC [4024] LOG:  database system is ready to accept connections
+2026-02-13 18:17:11.964 UTC [4682] FATAL:  lock file "postmaster.pid" already exists
+2026-02-13 18:17:11.964 UTC [4682] HINT:  Is another postmaster (PID 4024) running in data directory "/home/marko/Documents/ZaposleniManagement-Final/db_data"?
+2026-02-13 18:18:58.849 UTC [4025] LOG:  checkpoint starting: time
+2026-02-13 18:19:02.981 UTC [4025] LOG:  checkpoint complete: wrote 44 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=4.122 s, sync=0.005 s, total=4.132 s; sync files=11, longest=0.004 s, average=0.001 s; distance=260 kB, estimate=260 kB; lsn=0/1533368, redo lsn=0/1533330
+2026-02-13 18:19:16.010 UTC [4974] FATAL:  lock file "postmaster.pid" already exists
+2026-02-13 18:19:16.010 UTC [4974] HINT:  Is another postmaster (PID 4024) running in data directory "/home/marko/Documents/ZaposleniManagement-Final/db_data"?
+2026-02-16 22:12:21.263 UTC [4668] FATAL:  data directory "/home/marko/Downloads/ZaposleniManagement/db_data" has invalid permissions
+2026-02-16 22:12:21.263 UTC [4668] DETAIL:  Permissions should be u=rwx (0700) or u=rwx,g=rx (0750).
+2026-02-16 22:12:56.394 UTC [4711] FATAL:  data directory "/home/marko/Downloads/ZaposleniManagement/db_data" has invalid permissions
+2026-02-16 22:12:56.394 UTC [4711] DETAIL:  Permissions should be u=rwx (0700) or u=rwx,g=rx (0750).
+2026-02-16 22:14:36.967 UTC [5141] FATAL:  data directory "/home/marko/Downloads/ZaposleniManagement/db_data" has invalid permissions
+2026-02-16 22:14:36.967 UTC [5141] DETAIL:  Permissions should be u=rwx (0700) or u=rwx,g=rx (0750).

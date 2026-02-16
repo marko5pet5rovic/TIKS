@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="sr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIKS Proj</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1 data-testid="page-title">Sistem za upravljanje zaposlenima</h1>
+        </header>
+
+        <nav class="entity-tabs">
+            <button class="tab-btn active" data-entity="zaposleni" data-testid="tab-zaposleni">Zaposleni</button>
+            <button class="tab-btn" data-entity="pozicija" data-testid="tab-pozicija">Pozicije</button>
+            <button class="tab-btn" data-entity="plata" data-testid="tab-plata">Plate</button>
+            <button class="tab-btn" data-entity="projekat" data-testid="tab-projekat">Projekti</button>
+            <button class="tab-btn" data-entity="radioNa" data-testid="tab-radioNa">Radio Na</button>
+        </nav>
+
+        <div class="content">
+            <!-- ZAPOSLENI -->
+            <section id="zaposleni-section" class="entity-section active">
+                <div class="section-header">
+                    <h2>Zaposleni</h2>
+                    <button class="btn-primary" onclick="showAddForm('zaposleni')" data-testid="add-zaposleni-btn">Dodaj
+                        Zaposlenog</button>
+                </div>
+
+                <div id="zaposleni-form" class="form-container" style="display: none;" data-testid="zaposleni-form">
+                    <h3 id="zaposleni-form-title">Dodaj Novog Zaposlenog</h3>
+                    <form id="zaposleni-form-element">
+                        <input type="hidden" id="zaposleni-edit-mode" value="false">
+                        <input type="hidden" id="zaposleni-original-jmbg">
+
+                        <div class="form-group">
+                            <label for="zaposleni-jmbg">JMBG *</label>
+                            <input type="text" id="zaposleni-jmbg" required pattern="\d{13}" maxlength="13"
+                                placeholder="13 cifara" data-testid="zaposleni-jmbg">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zaposleni-ime">Ime *</label>
+                                <input type="text" id="zaposleni-ime" required data-testid="zaposleni-ime">
+                            </div>
+                            <div class="form-group">
+                                <label for="zaposleni-prezime">Prezime *</label>
+                                <input type="text" id="zaposleni-prezime" required data-testid="zaposleni-prezime">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="zaposleni-datum-rodjenja">Datum Rođenja *</label>
+                            <input type="date" id="zaposleni-datum-rodjenja" required
+                                data-testid="zaposleni-datum-rodjenja">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zaposleni-telefon">Broj Telefona</label>
+                                <input type="tel" id="zaposleni-telefon" placeholder="+381 60 123 4567"
+                                    data-testid="zaposleni-telefon">
+                            </div>
+                            <div class="form-group">
+                                <label for="zaposleni-email">Email</label>
+                                <input type="email" id="zaposleni-email" placeholder="ime.prezime@firma.rs"
+                                    data-testid="zaposleni-email">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" data-testid="save-zaposleni-btn">Sačuvaj</button>
+                            <button type="button" class="btn-secondary" onclick="hideForm('zaposleni')"
+                                data-testid="cancel-zaposleni-btn">Otkaži</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="zaposleni-search" class="search-input"
+                        placeholder="Pretraži po imenu, prezimenu ili JMBG..." data-testid="search-zaposleni">
+                </div>
+
+                <div class="table-container">
+                    <table id="zaposleni-table" data-testid="table-zaposleni">
+                        <thead>
+                            <tr>
+                                <th>JMBG</th>
+                                <th>Ime</th>
+                                <th>Prezime</th>
+                                <th>Datum Rođenja</th>
+                                <th>Telefon</th>
+                                <th>Email</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody id="zaposleni-tbody" data-testid="tbody-zaposleni">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- POZICIJA -->
+            <section id="pozicija-section" class="entity-section">
+                <div class="section-header">
+                    <h2>Pozicije</h2>
+                    <button class="btn-primary" onclick="showAddForm('pozicija')" data-testid="add-pozicija-btn">+ Dodaj
+                        Poziciju</button>
+                </div>
+
+                <div id="pozicija-form" class="form-container" style="display: none;" data-testid="pozicija-form">
+                    <h3 id="pozicija-form-title">Dodaj Novu Poziciju</h3>
+                    <form id="pozicija-form-element">
+                        <input type="hidden" id="pozicija-edit-mode" value="false">
+                        <input type="hidden" id="pozicija-id">
+
+                        <div class="form-group">
+                            <label for="pozicija-zaposleni">Zaposleni *</label>
+                            <select id="pozicija-zaposleni" required data-testid="pozicija-zaposleni">
+                                <option value="">-- Izaberite zaposlenog --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pozicija-naziv">Naziv Pozicije *</label>
+                            <input type="text" id="pozicija-naziv" required
+                                placeholder="npr. Software Developer, Project Manager" data-testid="pozicija-naziv">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="pozicija-datum-od">Datum Od *</label>
+                                <input type="date" id="pozicija-datum-od" required data-testid="pozicija-datum-od">
+                            </div>
+                            <div class="form-group">
+                                <label for="pozicija-datum-do">Datum Do</label>
+                                <input type="date" id="pozicija-datum-do" data-testid="pozicija-datum-do">
+                                <small>Ostavite prazno ako je još uvek aktivna</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" data-testid="save-pozicija-btn">Sačuvaj</button>
+                            <button type="button" class="btn-secondary" onclick="hideForm('pozicija')"
+                                data-testid="cancel-pozicija-btn">Otkaži</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="pozicija-search" class="search-input"
+                        placeholder="Pretraži po nazivu pozicije ili zaposlenom..." data-testid="search-pozicija">
+                </div>
+
+                <div class="table-container">
+                    <table id="pozicija-table" data-testid="table-pozicija">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Zaposleni</th>
+                                <th>Naziv Pozicije</th>
+                                <th>Datum Od</th>
+                                <th>Datum Do</th>
+                                <th>Status</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pozicija-tbody" data-testid="tbody-pozicija">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PLATA -->
+            <section id="plata-section" class="entity-section">
+                <div class="section-header">
+                    <h2>Plate</h2>
+                    <button class="btn-primary" onclick="showAddForm('plata')" data-testid="add-plata-btn">+ Dodaj
+                        Platu</button>
+                </div>
+
+                <div id="plata-form" class="form-container" style="display: none;" data-testid="plata-form">
+                    <h3 id="plata-form-title">Dodaj Novu Platu</h3>
+                    <form id="plata-form-element">
+                        <input type="hidden" id="plata-edit-mode" value="false">
+                        <input type="hidden" id="plata-id">
+
+                        <div class="form-group">
+                            <label for="plata-zaposleni">Zaposleni *</label>
+                            <select id="plata-zaposleni" required data-testid="plata-zaposleni">
+                                <option value="">-- Izaberite zaposlenog --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="plata-iznos">Iznos (RSD) *</label>
+                                <input type="number" id="plata-iznos" required min="0" step="0.01"
+                                    placeholder="50000.00" data-testid="plata-iznos">
+                            </div>
+                            <div class="form-group">
+                                <label for="plata-datum-isplate">Datum Isplate *</label>
+                                <input type="date" id="plata-datum-isplate" required data-testid="plata-datum-isplate">
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" data-testid="save-plata-btn">Sačuvaj</button>
+                            <button type="button" class="btn-secondary" onclick="hideForm('plata')"
+                                data-testid="cancel-plata-btn">Otkaži</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="plata-search" class="search-input" placeholder="Pretraži po zaposlenom..."
+                        data-testid="search-plata">
+                </div>
+
+                <div class="table-container">
+                    <table id="plata-table" data-testid="table-plata">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Zaposleni</th>
+                                <th>Iznos (RSD)</th>
+                                <th>Datum Isplate</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plata-tbody" data-testid="tbody-plata">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- PROJEKAT -->
+            <section id="projekat-section" class="entity-section">
+                <div class="section-header">
+                    <h2>Projekti</h2>
+                    <button class="btn-primary" onclick="showAddForm('projekat')" data-testid="add-projekat-btn">+ Dodaj
+                        Projekat</button>
+                </div>
+
+                <div id="projekat-form" class="form-container" style="display: none;" data-testid="projekat-form">
+                    <h3 id="projekat-form-title">Dodaj Novi Projekat</h3>
+                    <form id="projekat-form-element">
+                        <input type="hidden" id="projekat-edit-mode" value="false">
+                        <input type="hidden" id="projekat-id">
+
+                        <div class="form-group">
+                            <label for="projekat-menadzer">Menadžer *</label>
+                            <select id="projekat-menadzer" required data-testid="projekat-menadzer">
+                                <option value="">-- Izaberite menadžera --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="projekat-datum-od">Datum Početka *</label>
+                                <input type="date" id="projekat-datum-od" required data-testid="projekat-datum-od">
+                            </div>
+                            <div class="form-group">
+                                <label for="projekat-datum-do">Datum Završetka</label>
+                                <input type="date" id="projekat-datum-do" data-testid="projekat-datum-do">
+                                <small>Ostavite prazno ako je projekat aktivan</small>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" data-testid="save-projekat-btn">Sačuvaj</button>
+                            <button type="button" class="btn-secondary" onclick="hideForm('projekat')"
+                                data-testid="cancel-projekat-btn">Otkaži</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="projekat-search" class="search-input" placeholder="Pretraži po menadžeru..."
+                        data-testid="search-projekat">
+                </div>
+
+                <div class="table-container">
+                    <table id="projekat-table" data-testid="table-projekat">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Menadžer</th>
+                                <th>Datum Početka</th>
+                                <th>Datum Završetka</th>
+                                <th>Status</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projekat-tbody" data-testid="tbody-projekat">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RADIO NA -->
+            <section id="radioNa-section" class="entity-section">
+                <div class="section-header">
+                    <h2>Radio Na (Projekat - Pozicija)</h2>
+                    <button class="btn-primary" onclick="showAddForm('radioNa')" data-testid="add-radioNa-btn">+ Dodaj
+                        Vezu</button>
+                </div>
+
+                <div id="radioNa-form" class="form-container" style="display: none;" data-testid="radioNa-form">
+                    <h3 id="radioNa-form-title">Dodaj Novu Vezu</h3>
+                    <form id="radioNa-form-element" onsubmit="saveRadioNa(event)">
+                        <input type="hidden" id="radioNa-edit-mode" value="false">
+                        <input type="hidden" id="radioNa-id">
+
+                        <div class="form-group">
+                            <label for="radioNa-projekat">Projekat *</label>
+                            <select id="radioNa-projekat" required data-testid="radioNa-projekat">
+                                <option value="">-- Izaberite projekat --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="radioNa-pozicija">Pozicija *</label>
+                            <select id="radioNa-pozicija" required data-testid="radioNa-pozicija">
+                                <option value="">-- Izaberite poziciju --</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="radioNa-opis">Opis</label>
+                            <textarea id="radioNa-opis" rows="3" placeholder="Opis rada na projektu..."
+                                data-testid="radioNa-opis"></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" data-testid="save-radioNa-btn">Sačuvaj</button>
+                            <button type="button" class="btn-secondary" onclick="hideForm('radioNa')"
+                                data-testid="cancel-radioNa-btn">Otkaži</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="search-container">
+                    <input type="text" id="radioNa-search" class="search-input" placeholder="Pretraži..."
+                        data-testid="search-radioNa" oninput="loadRadioNa()">
+                </div>
+
+                <div class="table-container">
+                    <table id="radioNa-table" data-testid="table-radioNa">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Projekat</th>
+                                <th>Pozicija</th>
+                                <th>Zaposleni</th>
+                                <th>Opis</th>
+                                <th>Akcije</th>
+                            </tr>
+                        </thead>
+                        <tbody id="radioNa-tbody" data-testid="tbody-radioNa">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="notification" class="notification" data-testid="notification"></div>
+    <div id="modal-overlay" class="modal-overlay" onclick="closeModal()"></div>
+    <div id="confirm-modal" class="confirm-modal" data-testid="confirm-modal">
+        <h3>Potvrda Brisanja</h3>
+        <p id="confirm-message"></p>
+        <div class="modal-actions">
+            <button class="btn-danger" id="confirm-delete-btn" data-testid="confirm-delete-btn">Obriši</button>
+            <button class="btn-secondary" onclick="closeModal()" data-testid="cancel-modal-btn">Otkaži</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1 @@
+/nix/store/kp9gnv8yjjblgvhyp9j9p6vd42ghwfra-postgresql-16.11/bin/postgres "-D" "/home/marko/Downloads/ZaposleniManagement/PlaywrightTests/db_data" "-k" "/tmp"
